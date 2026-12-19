@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2eb">
+  <meta name="description" content="Inci — пекарня и кондитерская. Торты, свежая выпечка и десерты.">
+  <title>Inci — пекарня и кондитерская</title>
+  <link rel="icon" href="assets/inci-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="translations.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">К содержимому</a>
+  <header class="site-header" id="top">
+    <div class="header-inner shell">
+      <a class="brand" href="#top" aria-label="Inci">
+        <img src="assets/inci-logo.png" alt="Inci">
+      </a>
+      <nav class="navigation" id="navigation" aria-label="Inci">
+        <a href="#collection" data-i18n="navCollection">Витрина</a>
+        <a href="#story" data-i18n="navStory">О пекарне</a>
+        <a href="#contact" data-i18n="navContact">Контакты</a>
+      </nav>
+      <div class="header-tools">
+        <div class="languages" role="group" aria-label="Language">
+          <button type="button" data-lang="az" lang="az" aria-pressed="false">AZ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="order-button" type="button" data-open-order>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span data-i18n="order">Заказ</span><span class="order-count" id="order-count">0</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroKicker">ПЕКАРНЯ И КОНДИТЕРСКАЯ</span></p>
+        <h1 id="hero-title"><span data-i18n="heroTitle">Искусство</span><em data-i18n="heroAccent">сладкой жизни</em></h1>
+        <p class="hero-description" data-i18n="heroDescription">Торты для особенных моментов, свежая выпечка на каждый день и десерты, в которые влюбляешься с первого кусочка.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#collection"><span data-i18n="viewCollection">Смотреть витрину</span><span aria-hidden="true">↗</span></a>
+          <button class="plain-button" type="button" data-custom-cake><span data-i18n="customCake">Торт на заказ</span><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"><img id="hero-photo" src="assets/berry-cake.jpg" alt="" fetchpriority="high"></div>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="seal-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+            <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/>
+            <text><textPath href="#seal-circle" startOffset="0%">INCI · BAKERY · INCI · BAKERY · </textPath></text>
+            <path d="M39 51 48 60 60 44 72 60 81 51 76 75H44Z M45 80h30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="image-caption"><span id="slide-index">01 / 03</span><span id="slide-caption" aria-live="polite">Ягодный торт</span><div class="slide-controls"><button type="button" data-slide="-1" aria-label="←">←</button><button type="button" data-slide="1" aria-label="→">→</button></div></div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-inner"><span data-i18n="ribbonCakes">ТОРТЫ</span><b>✳</b><span data-i18n="ribbonBakery">СВЕЖАЯ ВЫПЕЧКА</span><b>✳</b><span data-i18n="ribbonDesserts">ДЕСЕРТЫ</span><b>✳</b><span data-i18n="ribbonMade">РУЧНАЯ РАБОТА</span></div>
+    </div>
+
+    <section class="collection section shell" id="collection" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="collectionKicker">НАША ВИТРИНА</span></p><h2 id="collection-title" data-i18n="collectionTitle">Выберите по вкусу</h2></div>
+        <p class="section-note" data-i18n="collectionNote">Торты, выпечка и маленькие десерты для больших и маленьких поводов.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Collection filters">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="all">Всё</button>
+        <button type="button" data-filter="cakes" aria-pressed="false" data-i18n="cakes">Торты</button>
+        <button type="button" data-filter="buns" aria-pressed="false" data-i18n="buns">Выпечка</button>
+        <button type="button" data-filter="desserts" aria-pressed="false" data-i18n="desserts">Десерты</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story-inner shell">
+        <div class="story-image"><img src="assets/croissant.jpg" alt="" loading="lazy"></div>
+        <div class="story-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="storyKicker">О ПЕКАРНЕ</span></p>
+          <h2 id="story-title" data-i18n="storyTitle">Из печи — с любовью</h2>
+          <p data-i18n="storyText">В Inci мы любим тонкие коржи, нежный крем и хрустящие слои свежей выпечки. Собираем витрину для тех, кто ценит вкус и красоту в каждой детали.</p>
+          <button class="light-button" type="button" data-custom-cake><span data-i18n="customCake">Торт на заказ</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section shell" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="contactKicker">СВЯЗЬ С INCI</span></p><h2 id="contact-title" data-i18n="contactTitle">Есть идея для торта?</h2></div>
+      <div class="contact-action"><p data-i18n="contactText">Укажите пожелания, скопируйте заказ и отправьте его мастеру.</p><button class="primary-button" type="button" data-custom-cake><span data-i18n="customCake">Торт на заказ</span><span aria-hidden="true">↗</span></button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><a href="#top" class="footer-brand">Inci<span> · </span><span data-i18n="footerType">Пекарня и кондитерская</span></a><a href="#top" data-i18n="backTop">Наверх ↑</a></div></footer>
+
+  <dialog id="order-dialog" class="order-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head"><p class="eyebrow">INCI</p><button class="close-button" type="button" id="close-dialog" aria-label="Close">×</button></div>
+      <h2 id="dialog-title" data-i18n="orderTitle">Ваш заказ</h2>
+      <div id="order-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
